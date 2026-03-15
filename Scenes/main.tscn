@@ -1,0 +1,150 @@
+[gd_scene load_steps=15 format=3 uid="uid://ct072kc0hhi4q"]
+
+[ext_resource type="Shader" path="res://Scenes/Shaders/subpixel.gdshader" id="1_b6v5j"]
+[ext_resource type="Script" path="res://Scripts/scene_manager.gd" id="1_u0csd"]
+[ext_resource type="PackedScene" uid="uid://btw12o5p7w6p5" path="res://Scenes/level_1.tscn" id="3_45f8h"]
+[ext_resource type="Texture2D" uid="uid://dvv6yl6cmouj5" path="res://Assets/Level2/RumoCake.png" id="4_iwe17"]
+[ext_resource type="Texture2D" uid="uid://cc2jrt6djwjb0" path="res://Assets/Level2/Community Art.png" id="5_4nbx1"]
+[ext_resource type="Texture2D" uid="uid://8q3u6ujy5vp" path="res://Assets/Level1/Cassidy.jpg" id="6_8f08a"]
+[ext_resource type="VideoStream" path="res://Assets/Level1/Balls.ogv" id="6_oa8pb"]
+[ext_resource type="Texture2D" uid="uid://bq6qk0sg8u64f" path="res://Assets/Level1/Chibi_Cholly.png" id="7_43d82"]
+[ext_resource type="Texture2D" uid="uid://t4ohlkujgbq6" path="res://Assets/Level1/TenshiArt.jpg" id="8_6qp34"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rfcj7"]
+shader = ExtResource("1_b6v5j")
+shader_parameter/cam_offset = Vector2(0, 0)
+
+[sub_resource type="Animation" id="Animation_rjgx5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p24bh"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_oonox"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cs2q7"]
+_data = {
+"RESET": SubResource("Animation_rjgx5"),
+"fade_in": SubResource("Animation_p24bh"),
+"fade_out": SubResource("Animation_oonox")
+}
+
+[node name="Main" type="Node2D" node_paths=PackedStringArray("image_array", "ball_video")]
+script = ExtResource("1_u0csd")
+image_array = [NodePath("CanvasLayer/Cake"), NodePath("CanvasLayer/CommunityArt"), NodePath("CanvasLayer/CassidyArt"), NodePath("CanvasLayer/ChollyArt"), NodePath("CanvasLayer/TenshiArt")]
+ball_video = NodePath("CanvasLayer/VideoStreamPlayer")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+material = SubResource("ShaderMaterial_rfcj7")
+offset_right = 320.0
+offset_bottom = 180.0
+pivot_offset = Vector2(1, 1)
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="Level1" parent="SubViewportContainer/SubViewport" instance=ExtResource("3_45f8h")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="FadeAnimationPlayer" type="AnimationPlayer" parent="CanvasLayer"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_cs2q7")
+}
+autoplay = "fade_out"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_right = 30937.0
+offset_bottom = 13794.0
+color = Color(0, 0, 0, 1)
+
+[node name="Cake" type="TextureRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+offset_right = 4095.0
+offset_bottom = 4331.0
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("4_iwe17")
+
+[node name="CommunityArt" type="TextureRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+offset_right = 4095.0
+offset_bottom = 4331.0
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("5_4nbx1")
+
+[node name="CassidyArt" type="TextureRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+offset_right = 4095.0
+offset_bottom = 4331.0
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_8f08a")
+
+[node name="ChollyArt" type="TextureRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+offset_right = 4095.0
+offset_bottom = 4331.0
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("7_43d82")
+
+[node name="TenshiArt" type="TextureRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+offset_right = 4095.0
+offset_bottom = 4331.0
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("8_6qp34")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+stream = ExtResource("6_oa8pb")
+loop = true
+
+[connection signal="animation_finished" from="CanvasLayer/FadeAnimationPlayer" to="." method="_on_animation_finished"]
